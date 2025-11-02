@@ -1,0 +1,1061 @@
+/* Faster Preloader Styles - Fixed positioning */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background: #0C0C0F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#preloader.loaded {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.preloader--logo-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preloader--logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    z-index: 2;
+    position: relative;
+}
+
+.preloader--ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    border: 3px solid rgba(56, 189, 248, 0.3);
+    border-top: 3px solid #38BDF8;
+    border-radius: 50%;
+    animation: preloaderSpin 1s linear infinite;
+}
+
+@keyframes preloaderSpin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Project Cards - Inspired by Modern Portfolio Layouts */
+.project-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 32px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #f0f2f5;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.project-image {
+    position: relative;
+    overflow: hidden;
+    height: 280px;
+    background: #f8fafc;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-content {
+    padding: 28px 24px 24px 24px;
+}
+
+.project-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0C0C0F;
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+}
+
+.project-description {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+    font-weight: 400;
+}
+
+.project-tech-stack {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0 24px 0;
+    flex-wrap: wrap;
+}
+
+.tech-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.tech-icon:hover {
+    transform: translateY(-2px);
+    background: #38BDF8;
+    border-color: #38BDF8;
+}
+
+.tech-icon img {
+    width: 20px;
+    height: 20px;
+}
+
+.tech-icon:hover img {
+    transform: scale(1.1);
+}
+
+.project-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-live-preview {
+    background: #0C0C0F;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-live-preview:hover {
+    background: #38BDF8;
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn-live-preview:focus,
+.btn-live-preview:active {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Gallery section improvements */
+.gallery-intro {
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Horizontal Projects Container */
+.projects-horizontal-container {
+    position: relative;
+    margin: 0 -20px;
+}
+
+.projects-scroll-wrapper {
+    display: flex;
+    gap: 24px;
+    padding: 0 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    scroll-snap-type: x mandatory;
+}
+
+.projects-scroll-wrapper::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.project-card-horizontal {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e2e8f0;
+    flex: 0 0 auto;
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: center;
+}
+
+.project-card-horizontal:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(56, 189, 248, 0.15), 0 0 0 1px rgba(56, 189, 248, 0.1);
+    border-color: #38BDF8;
+}
+
+.project-image {
+    position: relative;
+    overflow: hidden;
+    height: 240px;
+    background: #f8fafc;
+    flex-shrink: 0;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.project-card-horizontal:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-content {
+    padding: 24px 20px 20px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.project-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0C0C0F;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+}
+
+.project-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+    font-weight: 400;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-tech-stack {
+    display: flex;
+    gap: 6px;
+    margin: 16px 0 20px 0;
+    flex-wrap: wrap;
+}
+
+.tech-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.tech-icon:hover {
+    transform: translateY(-2px);
+    background: #38BDF8;
+    border-color: #38BDF8;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+}
+
+.tech-icon img {
+    width: 18px;
+    height: 18px;
+}
+
+.tech-icon:hover img {
+    transform: scale(1.1);
+}
+
+.project-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: auto;
+}
+
+.btn-live-preview {
+    background: linear-gradient(135deg, #0C0C0F 0%, #18181C 100%);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(12, 12, 15, 0.15);
+}
+
+.btn-live-preview:hover {
+    background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%);
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+}
+
+.btn-live-preview:focus,
+.btn-live-preview:active {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    text-align: center;
+    margin-top: 20px;
+    opacity: 1;
+}
+
+/* Gallery navigation buttons */
+.project-scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    background: rgba(12,12,15,0.85);
+    color: #fff;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(12,12,15,0.32);
+    transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.project-scroll-btn:hover { transform: translateY(-50%) scale(1.05); }
+
+.project-scroll-btn.left { left: 8px; }
+.project-scroll-btn.right { right: 8px; }
+
+@media (max-width: 768px) {
+    .project-scroll-btn { display: none; }
+}
+
+.scroll-indicator span {
+    color: #0C0C0F;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 12px 24px;
+    border-radius: 25px;
+    border: 2px solid #38BDF8;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.scroll-indicator span:hover {
+    background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+}
+
+/* Gallery section improvements */
+.gallery-intro {
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    .projects-horizontal-container {
+        margin: 0 -15px;
+    }
+    
+    .projects-scroll-wrapper {
+        gap: 16px;
+        padding: 0 15px;
+        scroll-snap-type: x mandatory;
+    }
+    
+    .project-card-horizontal {
+        width: calc(100vw - 30px);
+        max-width: calc(100vw - 30px);
+        min-width: calc(100vw - 30px);
+        border-radius: 12px;
+        scroll-snap-align: center;
+    }
+    
+    .project-image {
+        height: 200px;
+        padding: 6px;
+    }
+    
+    .project-image img {
+        border-radius: 6px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+    
+    .project-content {
+        padding: 18px 16px 16px 16px;
+    }
+    
+    .project-title {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+    
+    .project-description {
+        font-size: 13px;
+        margin-bottom: 12px;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+    
+    .project-tech-stack {
+        gap: 5px;
+        margin: 12px 0 16px 0;
+    }
+    
+    .tech-icon {
+        width: 26px;
+        height: 26px;
+    }
+    
+    .tech-icon img {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .btn-live-preview {
+        padding: 9px 16px;
+        font-size: 12px;
+    }
+    
+    .gallery-intro {
+        font-size: 15px;
+        margin-bottom: 32px;
+        padding: 0 15px;
+    }
+    
+    .scroll-indicator span {
+        font-size: 14px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 480px) {
+    .projects-horizontal-container {
+        margin: 0 -12px;
+    }
+    
+    .projects-scroll-wrapper {
+        gap: 12px;
+        padding: 0 12px;
+    }
+    
+    .project-card-horizontal {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+        min-width: calc(100vw - 24px);
+    }
+    
+    .project-image {
+        height: 180px;
+        padding: 5px;
+    }
+    
+    .project-image img {
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    
+    .project-content {
+        padding: 16px 14px;
+    }
+    
+    .project-title {
+        font-size: 17px;
+    }
+    
+    .project-description {
+        font-size: 12px;
+    }
+    
+    .scroll-indicator span {
+        font-size: 13px;
+        padding: 8px 16px;
+        font-weight: 600;
+    }
+}
+
+/* Enhanced Tech Stack Section */
+.tech-stack-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow for 'WHAT I DO' section title */
+#services .section--title h2 {
+    color: #fff;
+    font-size: 2.4em;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-shadow: 0 0 12px #12A9E0, 0 0 32px #0EA5E9;
+    margin-bottom: 0.3em;
+    position: relative;
+}
+
+#services .section--title h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    margin: 18px auto 0 auto;
+    background: linear-gradient(90deg, #12A9E0 0%, #38BDF8 100%);
+    border-radius: 2px;
+    box-shadow: 0 0 16px #38BDF8;
+}
+
+.tech-stack-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.tech-stack-section .section--title {
+    margin-bottom: 60px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    background: transparent !important; /* override gallery white box */
+    padding: 0; /* remove extra inner space from gallery class */
+    box-shadow: none;
+}
+
+/* Tech stack title: black text, no glow, keep underline */
+.tech-stack-section .section--title h2 {
+    color: #0C0C0F;
+    font-size: 2.8em;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: none;
+    margin-bottom: 0.3em;
+    position: relative;
+}
+
+.tech-stack-section .section--title h2::before {
+    display: none; /* ensure no dark center block */
+}
+
+.tech-stack-section .section--title h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    margin: 18px auto 0 auto;
+    background: linear-gradient(90deg, #12A9E0 0%, #38BDF8 100%);
+    border-radius: 2px;
+    box-shadow: 0 0 16px #38BDF8;
+}
+
+.tech-stack-intro {
+    color: #64748b;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+    line-height: 1.6;
+}
+
+.tech-stack-wrapper {
+    position: relative;
+    overflow: hidden;
+    mask: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.tech-stack-track {
+    display: flex;
+    gap: 40px;
+    animation: techStackScroll 25s linear infinite;
+    width: max-content;
+}
+
+.tech-stack-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 120px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tech-stack-item:hover {
+    transform: translateY(-8px);
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.3);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.15);
+}
+
+.tech-icon-bg {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-icon-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.tech-stack-item:hover .tech-icon-bg::before {
+    left: 100%;
+}
+
+.tech-stack-item:hover .tech-icon-bg {
+    background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%);
+    border-color: #38BDF8;
+    transform: scale(1.1);
+}
+
+.tech-icon-bg img {
+    width: 36px;
+    height: 36px;
+    transition: all 0.3s ease;
+}
+
+.tech-stack-item:hover .tech-icon-bg img {
+    transform: scale(1.1);
+}
+
+.tech-stack-item span {
+    font-weight: 600;
+    font-size: 14px;
+    color: #0C0C0F;
+    text-align: center;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.tech-stack-item:hover span {
+    color: #38BDF8;
+}
+
+@keyframes techStackScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause animation on hover */
+.tech-stack-wrapper:hover .tech-stack-track {
+    animation-play-state: paused;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .tech-stack-section {
+        padding: 80px 0;
+    }
+    
+    .tech-stack-section .section--title h2 {
+        font-size: 32px;
+    }
+    
+    .tech-stack-intro {
+        font-size: 16px;
+        padding: 0 20px;
+    }
+    
+    .tech-stack-track {
+        gap: 20px;
+    }
+    
+    .tech-stack-item {
+        min-width: 100px;
+        padding: 16px;
+    }
+    
+    .tech-icon-bg {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .tech-icon-bg img {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .tech-stack-item span {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tech-stack-track {
+        gap: 15px;
+    }
+    
+    .tech-stack-item {
+        min-width: 80px;
+        padding: 12px;
+    }
+    
+    .tech-icon-bg {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .tech-icon-bg img {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* Tech Stack Section Intro Styling */
+.tech-stack-intro {
+    color: #0C0C0F;
+    font-size: 1.25em;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 0.2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 10px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+/* Tech Stack Section Header Glow & Underline */
+.tech-stack-title {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 16px #38BDF8, 0 0 8px #0EA5E9;
+    font-size: 2.8em;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.tech-stack-underline {
+    display: block;
+    margin: 0 auto 18px auto;
+    width: 120px;
+    height: 5px;
+    background: linear-gradient(90deg, #0EA5E9 0%, #38BDF8 100%);
+    border-radius: 2px;
+    box-shadow: 0 0 16px #38BDF8, 0 0 8px #0EA5E9;
+    opacity: 0.8;
+}
+/*
+
+NOTE:
+------
+WRITE YOUR OWN CUSTOM CSS STYLES HERE.
+
+*/
+
+/* Fix brown background/overflow behind 'AWESOME WORKS' on mobile */
+#gallery {
+    background: #fff !important;
+}
+
+.section--title.gallery-title-modern {
+    background: #fff !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Tech-stack specific: remove gallery white box and show glowing white title */
+.tech-stack-section .section--title.gallery-title-modern {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.tech-stack-section .section--title.gallery-title-modern h2 {
+    /* match the glow and underline used by other headers but keep text black */
+    color: #0C0C0F;
+    font-size: 2.8em;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 0.3em;
+    position: relative;
+    text-shadow: 0 0 12px #12A9E0, 0 0 32px #0EA5E9;
+}
+
+body, html {
+    background: #fff !important;
+}
+
+/* Ensure header stays above all content, including gallery section */
+#header, .header--navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+/* Add padding to the top of the main content to prevent it being hidden under the fixed header */
+body {
+    padding-top: 70px; /* Adjust this value to match your header height */
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-top: 60px; /* Adjust for mobile header height if needed */
+  }
+}
+
+#subscribe {
+    background: #0C0C0F; /* Match the footer or main background color */
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+#subscribe .section--title,
+#subscribe .subscribe--form {
+    background: transparent;
+}
+
+/* Remove white bars above and below the contact and subscribe sections */
+#contact {
+    margin-bottom: 0;
+    background: #18191C !important; /* Match your main dark background */
+}
+
+#subscribe {
+    background: #0C0C0F !important;
+    margin-top: 0;
+    border-top: none;
+}
+
+/* Remove any default margin/padding from containers and rows in these sections */
+#contact .container, #subscribe .container {
+    margin: 0 auto;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#contact .row, #subscribe .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#footer {
+    background: #0C0C0F;
+    color: #fff;
+    padding: 40px 0 20px 0;
+    text-align: center;
+}
+
+.footer--copyright {
+    font-size: 16px;
+    color: #b0b3b8;
+}
+
+.footer--social {
+    margin-top: 16px;
+}
+
+.footer--social a {
+    display: inline-block;
+    margin: 0 8px;
+    color: #38BDF8;
+    font-size: 22px;
+    transition: color 0.2s;
+}
+
+.footer--social a:hover {
+    color: #fff;
+}
+
+/* Center the counter section items horizontally */
+#counter .row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.counter--item {
+    text-align: center;
+    float: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Stack Logos Section Header & Intro */
+.stack-logos-title h2 {
+    font-size: 1.35em;
+    font-weight: 700;
+    color: #38BDF8;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+.stack-logos-intro {
+    color: #000000;
+    font-size: 0.95em;
+    opacity: 0.7;
+    margin-bottom: 18px;
+}
+
+/* Stack Logo Scroll Animation */
+
+.stack-logo-scroll-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto 10px auto;
+    padding: 0;
+    min-height: 80px;
+}
+.stack-logo-scroll-track {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    will-change: transform;
+    padding-left: 100vw;
+    animation: stackLogoScroll 18s linear infinite;
+}
+.stack-logo-item {
+    min-width: 80px;
+    text-align: center;
+    margin-bottom: 0;
+}
+.stack-logo-img {
+    height: 38px;
+    margin: auto;
+    display: block;
+    opacity: 1;
+    transition: filter 0.2s, transform 0.2s;
+}
+.stack-logo-item .stack-logo-img:hover {
+    filter: brightness(1.15);
+    transform: scale(1.08);
+}
+@keyframes stackLogoScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-120vw);
+    }
+}
+
+/* Lazy loading styles */
+img.lazy {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+img.lazy.loaded {
+    opacity: 1;
+}
+
+/* Add loading placeholder background */
+.project-image img.lazy {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
